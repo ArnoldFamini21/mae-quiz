@@ -382,7 +382,7 @@ function ResultCard({ resultKey, metrics, confidence, demo, onRestart, onNavigat
                  This quick quiz is designed to be directionally useful. For a deeper, multi-dimensional picture, try the full assessment. Use this result as a starting point for deeper self-work.
                </p>
                <p className="text-slate-300 font-light leading-relaxed mb-10 max-w-lg">
-                 <a href={ADVICE_URL} target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 hover:decoration-cyan-300/80 transition-colors">
+                 <a href={ADVICE_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 hover:decoration-cyan-300/80 transition-colors">
                    Read more about attachment styles in My Avoidant Ex’s Advice section.
                  </a>
                </p>

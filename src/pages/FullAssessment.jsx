@@ -530,7 +530,7 @@ function ResultCard({ resultKey, metrics, confidence, demo, onRestart, onNavigat
                  You've completed the full assessment. The metrics above represent a comprehensive snapshot of your internal world. Take your time to digest this.
                </p>
                <p className="text-slate-300 font-light leading-relaxed mb-10 max-w-lg">
-                 <a href={ADVICE_URL} target="_blank" rel="noopener noreferrer" className="text-fuchsia-400 hover:text-fuchsia-300 underline decoration-fuchsia-400/30 hover:decoration-fuchsia-300/80 transition-colors">
+                 <a href={ADVICE_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-fuchsia-400 hover:text-fuchsia-300 underline decoration-fuchsia-400/30 hover:decoration-fuchsia-300/80 transition-colors">
                    Read more about attachment styles in My Avoidant Ex’s Advice section.
                  </a>
                </p>
