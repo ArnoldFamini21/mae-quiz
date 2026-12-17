@@ -1,7 +1,7 @@
 import React, { useMemo, useEffect, useCallback, useRef } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, RefreshCw, BookOpen, ShoppingBag, Home, Sparkles, Check } from "lucide-react";
-import { useLocalStorage, useKeyboardNav } from "../utils";
+import { ADVICE_URL, useLocalStorage, useKeyboardNav } from "../utils";
 import { DecorativeStar, WatercolorBackground } from "../components/shared";
 
 /* ── Data ── */
@@ -530,8 +530,8 @@ function ResultCard({ resultKey, metrics, confidence, demo, onRestart, onNavigat
                  You've completed the full assessment. The metrics above represent a comprehensive snapshot of your internal world. Take your time to digest this.
                </p>
                <p className="text-slate-300 font-light leading-relaxed mb-10 max-w-lg">
-                 <a href="https://medium.com/my-avoidant-ex" target="_blank" rel="noopener noreferrer" className="text-fuchsia-400 hover:text-fuchsia-300 underline decoration-fuchsia-400/30 hover:decoration-fuchsia-300/80 transition-colors">
-                   Read more on your attachment style in the My Avoidant Ex publication here.
+                 <a href={ADVICE_URL} target="_blank" rel="noopener noreferrer" className="text-fuchsia-400 hover:text-fuchsia-300 underline decoration-fuchsia-400/30 hover:decoration-fuchsia-300/80 transition-colors">
+                   Read more about attachment styles in My Avoidant Ex’s Advice section.
                  </a>
                </p>
                <div className="flex flex-col sm:flex-row gap-4">

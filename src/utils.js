@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+export const ADVICE_URL = "https://www.myavoidantex.com/relationship-advice/";
+
 export function useLocalStorage(key, initialValue) {
   const [storedValue, setStoredValue] = useState(() => {
     if (typeof window === "undefined") return initialValue;
