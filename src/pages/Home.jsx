@@ -5,10 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { DecorativeStar, WatercolorBackground, fadeUp } from "../components/shared";
 
 const ATTACHMENT_LINKS = [
-  { label: "Secure", href: "https://medium.com/my-avoidant-ex" },
-  { label: "Anxious Preoccupied", href: "https://medium.com/my-avoidant-ex" },
-  { label: "Dismissive Avoidant", href: "https://medium.com/my-avoidant-ex" },
-  { label: "Fearful Avoidant", href: "https://medium.com/my-avoidant-ex" },
+  { label: "Secure", href: "https://www.myavoidantex.com/attachment-styles/#secure-attachment" },
+  { label: "Anxious Preoccupied", href: "https://www.myavoidantex.com/attachment-styles/#anxious-preoccupied" },
+  { label: "Dismissive Avoidant", href: "https://www.myavoidantex.com/attachment-styles/#dismissive-avoidant" },
+  { label: "Fearful Avoidant", href: "https://www.myavoidantex.com/attachment-styles/#fearful-avoidant" },
 ];
 
 export default function Home({ onNavigate, isEmbedded }) {
@@ -23,8 +23,8 @@ export default function Home({ onNavigate, isEmbedded }) {
       {/* ─── Header Top Bar ─── */}
       <header className="relative z-30 w-full bg-[#FDFDFE] border-b border-slate-100 px-4 sm:px-12 py-3 sm:py-4 flex flex-row justify-between items-center gap-2">
          <nav className="flex items-center gap-4 sm:gap-6 text-[10px] sm:text-[12px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-slate-500">
-            <a href="https://buymeacoffee.com/mollywritesmentalhealth/extras" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-600 transition-colors">Store</a>
-            <a href="https://medium.com/my-avoidant-ex" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-600 transition-colors">Deep Dives</a>
+            <a href="https://www.myavoidantex.com/courses-resources/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-600 transition-colors">Courses</a>
+            <a href="https://www.myavoidantex.com/relationship-advice/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-600 transition-colors">Advice</a>
          </nav>
          <nav className="flex items-center gap-3 sm:gap-5 text-slate-400">
             <a href="https://www.youtube.com/@my-avoidant-ex" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-600 transition-colors" aria-label="YouTube">
@@ -50,7 +50,7 @@ export default function Home({ onNavigate, isEmbedded }) {
 
       <WatercolorBackground />
 
-      <div className={`mx-auto max-w-5xl px-4 sm:px-12 ${isEmbedded ? "pt-32 sm:pt-36" : "pt-6 sm:pt-12"} pb-20 sm:pb-24 relative z-10`}>
+      <div className={`mx-auto max-w-5xl px-4 sm:px-12 ${isEmbedded ? "pt-8 sm:pt-14" : "pt-6 sm:pt-12"} pb-20 sm:pb-24 relative z-10`}>
         {/* ─── Hero section ─── */}
         <motion.section
           initial="hidden"
@@ -189,8 +189,8 @@ export default function Home({ onNavigate, isEmbedded }) {
                  </div>
                  <div className="sm:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <p className="text-base text-slate-600 max-w-sm">Guided resources designed to help you work with your patterns, not against them.</p>
-                    <a href="https://buymeacoffee.com/mollywritesmentalhealth/extras" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-bold tracking-widest uppercase text-fuchsia-600 shrink-0 bg-fuchsia-50/80 px-5 py-2.5 rounded-full border border-fuchsia-100/50 hover:bg-fuchsia-100/80 transition-colors">
-                      Browse the store <ArrowRight className="w-4 h-4" />
+                    <a href="https://www.myavoidantex.com/courses-resources/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-bold tracking-widest uppercase text-fuchsia-600 shrink-0 bg-fuchsia-50/80 px-5 py-2.5 rounded-full border border-fuchsia-100/50 hover:bg-fuchsia-100/80 transition-colors">
+                      Browse courses <ArrowRight className="w-4 h-4" />
                     </a>
                  </div>
               </motion.div>
@@ -202,8 +202,8 @@ export default function Home({ onNavigate, isEmbedded }) {
                  </div>
                  <div className="sm:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <p className="text-base text-slate-600 max-w-sm">Understand why avoidants pull away and push-pull cycles happen.</p>
-                    <a href="https://medium.com/my-avoidant-ex" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-bold tracking-widest uppercase text-cyan-600 shrink-0 bg-cyan-50/80 px-5 py-2.5 rounded-full border border-cyan-100/50 hover:bg-cyan-100/80 transition-colors">
-                      Go to publication <ArrowRight className="w-4 h-4" />
+                    <a href="https://www.myavoidantex.com/relationship-advice/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-bold tracking-widest uppercase text-cyan-600 shrink-0 bg-cyan-50/80 px-5 py-2.5 rounded-full border border-cyan-100/50 hover:bg-cyan-100/80 transition-colors">
+                      Read the articles <ArrowRight className="w-4 h-4" />
                     </a>
                  </div>
               </motion.div>
@@ -212,6 +212,7 @@ export default function Home({ onNavigate, isEmbedded }) {
       </div>
 
       {/* ─── Footer ─── */}
+      {!isEmbedded && (
       <footer
         aria-labelledby="site-footer-heading"
         className="relative z-10 mt-16 bg-gradient-to-b from-transparent via-white/40 to-fuchsia-50/30 backdrop-blur-md"
@@ -266,20 +267,20 @@ export default function Home({ onNavigate, isEmbedded }) {
           {/* Store + publication row */}
           <nav aria-label="Resources" className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://buymeacoffee.com/mollywritesmentalhealth/extras"
+              href="https://www.myavoidantex.com/courses-resources/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[12px] font-bold tracking-widest uppercase text-fuchsia-700 bg-fuchsia-50/80 px-5 py-2.5 rounded-full border border-fuchsia-100 hover:bg-fuchsia-100/80 transition-colors"
             >
-              Browse the store <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Browse courses <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="https://medium.com/my-avoidant-ex"
+              href="https://www.myavoidantex.com/relationship-advice/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[12px] font-bold tracking-widest uppercase text-cyan-700 bg-cyan-50/80 px-5 py-2.5 rounded-full border border-cyan-100 hover:bg-cyan-100/80 transition-colors"
             >
-              Read the publication <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Relationship advice <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </nav>
 
@@ -302,6 +303,7 @@ export default function Home({ onNavigate, isEmbedded }) {
           </div>
         </div>
       </footer>
+      )}
     </div>
   );
 }
