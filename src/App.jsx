@@ -42,18 +42,21 @@ function EmbedHeightReporter() {
   return null;
 }
 
-function App() {
-  const isEmbedded = new URLSearchParams(window.location.search).has("embed");
-  const [page, setPage] = useState(() => {
-    const hash = window.location.hash.slice(1);
-    return hash || "home";
-  });
+function quizRoute() {
+  const hash = window.location.hash.slice(1);
+  return ["quick-quiz", "full-assessment"].includes(hash) ? hash : "home";
+}
+
+function App({ onSite = false }) {
+  const isEmbedded = onSite || new URLSearchParams(window.location.search).has("embed");
+  const [page, setPage] = useState(quizRoute);
 
   useEffect(() => {
     const handleHash = () => {
-      const hash = window.location.hash.slice(1);
-      setPage(hash || "home");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      setPage(quizRoute());
+      if (["#quick-quiz", "#full-assessment", "#home", ""].includes(window.location.hash)) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     };
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
@@ -65,7 +68,7 @@ function App() {
 
   return (
     <Suspense fallback={<PageFallback />}>
-      <EmbedHeightReporter />
+      {!onSite && <EmbedHeightReporter />}
       {page === "home" && <Home onNavigate={navigate} isEmbedded={isEmbedded} />}
       {page === "quick-quiz" && <QuickQuiz onNavigate={navigate} />}
       {page === "full-assessment" && <FullAssessment onNavigate={navigate} />}

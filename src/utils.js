@@ -73,12 +73,35 @@ export function useQuestionNavigation({
 
 export function useKeyboardNav({ onNext, onBack, onSelect, options, selectedValue }) {
   useEffect(() => {
+    // Each question mounts once. Reveal longer cards below the site's sticky
+    // header without letting Back or Next float over the last choice.
+    const host = document.getElementById("mae-quiz-app");
+    if (!host) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      const bounds = host.getBoundingClientRect();
+      if (bounds.bottom <= window.innerHeight) return;
+      const header = document.querySelector("header .shrinker");
+      const bar = document.getElementById("wpadminbar");
+      const adminHeight = bar && getComputedStyle(bar).position === "fixed" ? bar.offsetHeight : 0;
+      const inset = (header?.offsetHeight || 0) + adminHeight + 6;
+      const delta = Math.min(bounds.top - inset, bounds.bottom - window.innerHeight);
+      if (delta > 1) window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
     function handleKeyDown(e) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
-      if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      // The website has its own navigation and controls outside the quiz.
+      const path = e.composedPath();
+      const host = document.getElementById("mae-quiz-app");
+      if (host && !path.includes(host) && e.target !== document.body) return;
+      const target = path[0] ?? e.target;
+      if (target.closest?.('input, textarea, select, summary, [contenteditable="true"]')) return;
       if (e.key === "Enter") {
         // Let the browser activate the focused answer, Back, or Next button.
-        if (e.target.closest?.("button, a[href]")) return;
+        if (target.closest?.("button, a[href]")) return;
         e.preventDefault();
         onNext();
       } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
