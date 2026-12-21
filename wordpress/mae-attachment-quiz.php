@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MAE Attachment Style Quiz
  * Description: Loads the Quick Snapshot and Full Assessment on the Attachment Style Quiz page. All quiz files are served by WordPress.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Update URI: https://github.com/ArnoldFamini21/mae-quiz
@@ -25,7 +25,7 @@ add_action( 'wp_enqueue_scripts', static function () {
     $base = plugin_dir_url( __FILE__ );
     $css  = $base . 'assets/' . basename( $styles[0] );
     $js   = $base . 'assets/' . basename( $scripts[0] );
-    wp_enqueue_style( 'mae-quiz-fonts', $base . 'fonts/fonts.css', array(), '1.0.0' );
+    wp_enqueue_style( 'mae-quiz-fonts', $base . 'fonts/fonts.css', array(), '1.0.1' );
     wp_enqueue_script_module( 'mae-attachment-quiz', $js, array(), null );
 
     // Preload the component styles without applying their reset to the site.
