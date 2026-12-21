@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && python3 wordpress/package.py",
+    "build:standalone": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
