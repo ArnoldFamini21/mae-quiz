@@ -33,8 +33,55 @@
 }
 
 .bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacty='0.05'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
   opacity: 0.03;
   mix-blend-mode: multiply;
   pointer-events: none;
+}
+
+/* WordPress renders this tree in a shadow root on the assessment page. */
+:host(#mae-quiz-app) {
+  display: block;
+  isolation: isolate;
+  contain: paint;
+  text-align: left;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+.mae-quiz {
+  --font-sans: 'MAE Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'MAE Playfair', Georgia, serif;
+  font: 400 1rem/1.5 var(--font-sans);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.mae-quiz button:enabled { cursor: pointer; }
+.mae-quiz :is(a, button):focus-visible { outline: 3px solid #5145a4; outline-offset: 3px; }
+.mae-quiz > .min-h-screen {
+  min-height: calc(100svh - 160px);
+  overflow: clip;
+}
+.mae-quiz .min-h-\[80vh\] { min-height: calc(100svh - 170px); padding-block: 2rem; }
+.mae-quiz .min-h-\[85vh\] {
+  min-height: calc(100svh - 170px);
+  padding-block: clamp(1.25rem, 3svh, 2.75rem) 0;
+}
+.mae-quiz .fixed.top-0 { position: absolute; }
+.mae-quiz .fixed.bottom-0 {
+  position: sticky;
+  margin-top: auto;
+  padding: .65rem 0 max(.75rem, env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, #fdfdfe 70%, #fdfdfef0);
+}
+.mae-quiz .fixed.bottom-0 span { color: #525f77; }
+.mae-quiz .min-h-\[85vh\] .mb-10 { margin-bottom: 1.5rem; }
+.mae-quiz .min-h-\[85vh\] .mb-10 p { margin-bottom: .65rem; color: #5145a4; }
+.mae-quiz .space-y-3.mb-8 { margin-bottom: .75rem; }
+.mae-quiz button[aria-pressed] { padding-block: clamp(.65rem, 1.5svh, 1.2rem); }
+@media (max-width: 640px) {
+  .mae-quiz .min-h-\[85vh\] h2 { font-size: 1.375rem; }
+  .mae-quiz .min-h-\[85vh\] .mb-10 { margin-bottom: 1rem; }
+  .mae-quiz .space-y-3.mb-8 > :not(:last-child) { margin-bottom: .5rem; }
+  .mae-quiz button[aria-pressed] { padding: .75rem .875rem; gap: .75rem; }
+  .mae-quiz .fixed.bottom-0 button { padding-inline: .5rem; }
 }
