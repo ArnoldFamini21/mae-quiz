@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 export const ADVICE_URL = "https://www.myavoidantex.com/relationship-advice/";
 
@@ -29,13 +29,59 @@ export function useLocalStorage(key, initialValue) {
   return [storedValue, setValue];
 }
 
+// An explicit choice starts the delay. Restoring a saved answer or going Back never does.
+export function useQuestionNavigation({
+  questionId, currentIndex, totalQuestions, selected,
+  setAnswersById, setCurrentIndex, setShowResult,
+}) {
+  const timer = useRef(null);
+  const cancelAdvance = useCallback(() => {
+    if (timer.current !== null) {
+      window.clearTimeout(timer.current);
+      timer.current = null;
+    }
+  }, []);
+
+  // Cancel a pending choice when the question changes or the quiz closes.
+  useEffect(() => cancelAdvance, [cancelAdvance, questionId]);
+
+  function advance() {
+    cancelAdvance();
+    if (currentIndex + 1 >= totalQuestions) setShowResult(true);
+    else setCurrentIndex(currentIndex + 1);
+  }
+
+  function handleSelect(value) {
+    if (!questionId) return;
+    cancelAdvance();
+    setAnswersById((prev) => ({ ...prev, [questionId]: value }));
+    timer.current = window.setTimeout(advance, 300);
+  }
+
+  function handleNext() {
+    if (selected != null) advance();
+  }
+
+  function handleBack() {
+    if (currentIndex === 0) return;
+    cancelAdvance();
+    setCurrentIndex(currentIndex - 1);
+  }
+
+  return { handleSelect, handleNext, handleBack, cancelAdvance };
+}
+
 export function useKeyboardNav({ onNext, onBack, onSelect, options, selectedValue }) {
   useEffect(() => {
     function handleKeyDown(e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+      if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
       if (e.key === "Enter") {
+        // Let the browser activate the focused answer, Back, or Next button.
+        if (e.target.closest?.("button, a[href]")) return;
         e.preventDefault();
         onNext();
-      } else if (e.key === "ArrowLeft" || (e.key === "Backspace" && !e.target.matches("input,textarea"))) {
+      } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
         e.preventDefault();
         onBack();
       } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
