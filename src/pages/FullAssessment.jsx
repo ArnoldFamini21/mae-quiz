@@ -1,7 +1,7 @@
-import React, { useMemo, useEffect, useCallback, useRef } from "react";
+import React, { useMemo, useEffect } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowLeft, RefreshCw, BookOpen, ShoppingBag, Home, Sparkles, Check } from "lucide-react";
-import { ADVICE_URL, useLocalStorage, useKeyboardNav } from "../utils";
+import { ADVICE_URL, useLocalStorage, useKeyboardNav, useQuestionNavigation } from "../utils";
 import { DecorativeStar, WatercolorBackground } from "../components/shared";
 
 /* ── Data ── */
@@ -394,9 +394,10 @@ function QuestionCard({ question, questionIndex, totalQuestions, selected, onSel
                 transition={{ delay: idx * 0.05 }}
                 key={idx}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => onSelect(option.value)}
                 className={[
-                  "group w-full rounded-2xl px-6 py-5 text-left transition-all duration-300 outline-none flex items-center gap-5 backdrop-blur-md",
+                  "group w-full rounded-2xl px-6 py-5 text-left transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 flex items-center gap-5 backdrop-blur-md",
                   isSelected
                     ? "bg-white/90 border border-violet-200 shadow-[0_4px_20px_-4px_rgba(139,92,246,0.15)] ring-1 ring-violet-500/20"
                     : "bg-white/40 border border-white/60 hover:bg-white/80 hover:border-violet-100 hover:shadow-sm"
@@ -427,13 +428,13 @@ function QuestionCard({ question, questionIndex, totalQuestions, selected, onSel
             {/* Mobile: show tap hint */}
             <div className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase text-center">
                <span className="sm:hidden text-slate-400/70 italic tracking-wider">
-                  {selected != null ? "Advancing…" : "Tap an answer"}
+                  {selected == null && "Tap an answer"}
                </span>
             </div>
             
             <div className="min-w-[100px] flex justify-end">
               {selected != null && (
-                <button type="button" onClick={onNext} className="sm:hidden px-5 py-3 rounded-full text-sm font-bold uppercase tracking-widest text-violet-600 hover:bg-white/80 flex items-center gap-2 transition-all">
+                <button type="button" onClick={onNext} className="px-5 py-3 rounded-full text-sm font-bold uppercase tracking-widest text-violet-600 hover:bg-white/80 flex items-center gap-2 transition-all">
                   Next <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -564,8 +565,6 @@ export default function FullAssessment({ onNavigate }) {
   const [answersById, setAnswersById] = useLocalStorage("mae_full_answers", {});
   const [currentIndex, setCurrentIndex] = useLocalStorage("mae_full_index", 0);
   const [showResult, setShowResult] = useLocalStorage("mae_full_result", false);
-  const advanceRef = useRef(null);
-  const suppressAutoAdvanceRef = useRef(true);
 
   const demo = useMemo(() => ({
     relationshipStatus: answersById.relationshipStatus,
@@ -582,75 +581,22 @@ export default function FullAssessment({ onNavigate }) {
   const metrics = useMemo(() => computeMetrics(questions, answers), [questions, answers]);
   const derived = useMemo(() => deriveAttachmentStyle(metrics), [metrics]);
 
-  // Auto-advance: watch for answer changes and advance after delay
   useEffect(() => {
-    if (advanceRef.current) {
-      clearTimeout(advanceRef.current);
-      advanceRef.current = null;
-    }
-    if (!started || showResult || !currentQuestion) return;
-    
-    const currentAnswer = answersById[currentQuestion.id];
-    if (currentAnswer == null) {
-      suppressAutoAdvanceRef.current = false;
-      return;
-    }
-    if (suppressAutoAdvanceRef.current) {
-      suppressAutoAdvanceRef.current = false;
-      return;
-    }
-    
-    advanceRef.current = setTimeout(() => {
-      if (currentIndex === questions.length - 1) {
-        setShowResult(true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        suppressAutoAdvanceRef.current = true;
-        setCurrentIndex((prev) => prev + 1);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }, 300);
-    
-    return () => {
-      if (advanceRef.current) clearTimeout(advanceRef.current);
-    };
-  }, [answersById, currentQuestion?.id]);
-
-  const handleSelect = useCallback((value) => {
-    if (!currentQuestion) return;
-    setAnswersById((prev) => ({ ...prev, [currentQuestion.id]: value }));
-  }, [currentQuestion, setAnswersById]);
-
-  const handleNext = useCallback(() => {
-    if (selected == null) return;
-    if (currentIndex === questions.length - 1) {
-      setShowResult(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    setCurrentIndex((prev) => prev + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [selected, currentIndex, questions.length, setShowResult, setCurrentIndex]);
+  }, [currentIndex, showResult, started]);
 
-  const handleBack = useCallback(() => {
-    if (advanceRef.current) {
-      clearTimeout(advanceRef.current);
-      advanceRef.current = null;
-    }
-    if (currentIndex === 0) return;
-    suppressAutoAdvanceRef.current = true;
-    setCurrentIndex((prev) => prev - 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [currentIndex, setCurrentIndex]);
+  const { handleSelect, handleNext, handleBack, cancelAdvance } = useQuestionNavigation({
+    questionId: currentQuestion?.id,
+    currentIndex, totalQuestions: questions.length, selected,
+    setAnswersById, setCurrentIndex, setShowResult,
+  });
 
   function handleRestart() {
-    if (advanceRef.current) clearTimeout(advanceRef.current);
-    suppressAutoAdvanceRef.current = true;
+    cancelAdvance();
     setStarted(false);
     setAnswersById({});
     setCurrentIndex(0);
     setShowResult(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
