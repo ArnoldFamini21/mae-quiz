@@ -68,7 +68,8 @@
 }
 .mae-quiz .fixed.top-0 { position: absolute; }
 .mae-quiz .fixed.bottom-0 {
-  position: sticky;
+  /* Keep the controls in flow. Long answers must stay visible above Back. */
+  position: static;
   margin-top: auto;
   padding: .65rem 0 max(.75rem, env(safe-area-inset-bottom));
   background: linear-gradient(0deg, #fdfdfe 70%, #fdfdfef0);
@@ -84,4 +85,17 @@
   .mae-quiz .space-y-3.mb-8 > :not(:last-child) { margin-bottom: .5rem; }
   .mae-quiz button[aria-pressed] { padding: .75rem .875rem; gap: .75rem; }
   .mae-quiz .fixed.bottom-0 button { padding-inline: .5rem; }
+}
+@media (max-height: 740px) {
+  .mae-quiz .min-h-\[85vh\] { padding-top: 1rem; }
+  .mae-quiz .min-h-\[85vh\] .mb-10 { margin-bottom: .875rem; }
+  .mae-quiz .min-h-\[85vh\] .mb-10 p { margin-bottom: .375rem; }
+  .mae-quiz .space-y-3.mb-8 { margin-bottom: .375rem; }
+  .mae-quiz .space-y-3.mb-8 > :not(:last-child) { margin-bottom: .375rem; }
+  .mae-quiz button[aria-pressed] { min-height: 44px; padding-block: .5rem; }
+  .mae-quiz .fixed.bottom-0 { padding-block: .25rem .5rem; }
+}
+@media (max-width: 360px) {
+  .mae-quiz .min-h-\[85vh\] h2 { font-size: 1.25rem; }
+  .mae-quiz .fixed.bottom-0 button, .mae-quiz .fixed.bottom-0 .justify-end { min-width: 5rem; }
 }
